@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DockAi Decision Intelligence — Abhijit Bharadwaj</title>
+<meta name="description" content="A product strategy exploration for explainable, human-governed decision intelligence in LTL terminal operations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F7F4;--bg-card:#EFEEE9;--bg-card-2:#F2F1EC;--ink:#1B1F23;--ink-soft:#454B52;
+  --muted:#6B7280;--hairline:#E1DFD8;--accent:#2F5D9F;--accent-soft:#E8EEF6;
+  --green:#2F7A4F;--green-soft:#E7F2EC;--amber:#B7791F;--amber-soft:#FBF1E0;
+  --red:#B84C3E;--red-soft:#F8EAE7;--orange:#E66A24;--orange-soft:#FFF0E7;
+  --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;--font-mono:'IBM Plex Mono',monospace;
+  --rail-w:252px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;color:var(--ink)}p{margin:0 0 .9rem;color:var(--ink-soft)}p:last-child{margin-bottom:0}
+.eyebrow{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 .85rem;display:flex;align-items:center;gap:.6rem}.eyebrow:before{content:"";width:16px;height:1px;background:var(--accent);display:inline-block}
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail-w);border-right:1px solid var(--hairline);padding:2.2rem 1.5rem;overflow-y:auto;background:var(--bg);z-index:20}.rail-mark{font-family:var(--font-mono);font-size:.76rem;color:var(--ink);margin-bottom:2rem;padding-bottom:1.1rem;border-bottom:1px solid var(--hairline)}.rail-mark span{display:block;color:var(--muted);margin-top:2px;font-size:.7rem}.rail-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.08rem}.rail-list a{display:flex;gap:.55rem;align-items:baseline;font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding:.34rem .5rem;border-radius:4px;transition:color .15s ease,background .15s ease}.rail-list a .num{color:var(--hairline);font-variant-numeric:tabular-nums}.rail-list a:hover{color:var(--ink);background:var(--bg-card)}.rail-list a.active{color:var(--accent);background:var(--accent-soft);font-weight:500}.rail-list a.active .num{color:var(--accent)}.rail-foot{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--hairline);font-family:var(--font-mono);font-size:.66rem;line-height:1.55;color:var(--muted)}.rail-foot a{display:inline-block;margin-top:.55rem;color:var(--accent)}
+main{margin-left:var(--rail-w)}.wrap{max-width:760px;margin:0 auto;padding:0 2.4rem}.hero{padding:5rem 0 3.6rem;border-bottom:1px solid var(--hairline)}.hero .disclaimer{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 1.5rem}.hero h1{font-size:clamp(2.15rem,4.8vw,3.2rem);line-height:1.05;letter-spacing:-.015em}.hero .sub{font-size:1.1rem;color:var(--ink-soft);max-width:38rem;margin:1.2rem 0 1.8rem}.author-block{display:flex;flex-direction:column;gap:.15rem;margin-bottom:1.25rem}.author-block .name{font-family:var(--font-display);font-weight:600;font-size:1.02rem;color:var(--ink)}.author-block .title{font-size:.86rem;color:var(--muted)}.hero-actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}.stamp{display:inline-flex;gap:.5rem;align-items:center;font-family:var(--font-mono);font-size:.74rem;color:var(--muted);border:1px solid var(--hairline);padding:.45rem .8rem;border-radius:4px;background:var(--bg-card)}.stamp .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}.cta{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.74rem;color:white;background:var(--accent);padding:.5rem .85rem;border:1px solid var(--accent);border-radius:4px}.cta:hover{filter:brightness(.96)}
+section.section{padding:3.35rem 0;border-bottom:1px solid var(--hairline);opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}section.section.in-view{opacity:1;transform:translateY(0)}section.section:last-of-type{border-bottom:none}h2.title{font-size:1.55rem;margin-bottom:1.1rem;letter-spacing:-.01em}.lede{font-size:1rem;color:var(--ink-soft);margin-bottom:1.2rem}.pull{font-family:var(--font-display);font-weight:600;font-size:1.26rem;line-height:1.4;color:var(--ink);margin:0 0 1.1rem;padding-left:1.1rem;border-left:3px solid var(--accent)}
+.exec-brief{background:linear-gradient(180deg,rgba(232,238,246,.62),rgba(247,247,244,0));padding-top:3.1rem}.exec-topline{font-size:1rem;line-height:1.62;color:var(--ink-soft);margin:0 0 1.15rem;padding-left:1rem;border-left:3px solid var(--accent)}.exec-topline b{color:var(--ink);font-weight:600}.exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1.2rem}.exec-card{background:var(--bg-card);border:1px solid var(--hairline);border-radius:6px;padding:1rem 1.1rem}.exec-card h3{font-size:.84rem;margin-bottom:.32rem;font-family:var(--font-mono);letter-spacing:.035em;text-transform:uppercase;color:var(--accent)}.exec-card p{font-size:.88rem;margin:0;color:var(--ink-soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.15rem}.card{background:var(--bg-card);border:1px solid var(--hairline);border-radius:6px;padding:1rem 1.05rem}.card h3{font-size:.92rem;margin-bottom:.4rem}.card p{font-size:.86rem;margin:0}.card.accent{background:var(--accent-soft)}.card.green{background:var(--green-soft)}.card.orange{background:var(--orange-soft)}.card.red{background:var(--red-soft)}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;margin:1.2rem 0 0;border:1px solid var(--hairline);border-radius:6px;overflow:hidden;background:var(--bg-card-2);font-size:.84rem}.data-table td,.data-table th{vertical-align:top;padding:.76rem .82rem;border-bottom:1px solid var(--hairline);text-align:left;color:var(--ink-soft)}.data-table tr:last-child td{border-bottom:none}.data-table th{font-family:var(--font-mono);font-size:.67rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg-card)}.data-table td strong{color:var(--ink)}
+.callout{margin-top:1.15rem;padding:.9rem 1.05rem;border:1px solid var(--hairline);border-left:3px solid var(--accent);border-radius:5px;background:var(--accent-soft);font-size:.91rem;color:var(--ink)}.callout.green{border-left-color:var(--green);background:var(--green-soft)}.callout.orange{border-left-color:var(--orange);background:var(--orange-soft)}.callout.red{border-left-color:var(--red);background:var(--red-soft)}.callout strong{color:var(--ink)}
+.workflow{margin-top:1.25rem;border-left:1px solid var(--hairline);padding-left:1.4rem}.workflow-step{position:relative;padding:0 0 1.15rem 1rem}.workflow-step:last-child{padding-bottom:0}.workflow-step:before{content:"";position:absolute;width:9px;height:9px;left:-1.72rem;top:.34rem;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}.workflow-step .time{font-family:var(--font-mono);font-size:.67rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.workflow-step h3{font-size:.94rem;margin:.2rem 0 .2rem}.workflow-step p{font-size:.87rem;margin:0}.workflow-step .status{display:inline-flex;margin-top:.4rem;font-family:var(--font-mono);font-size:.63rem;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:3px}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:1.15rem}.plan{border:1px solid var(--hairline);border-radius:7px;background:var(--bg-card-2);padding:1rem}.plan-top{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}.plan h3{font-size:.95rem}.plan .cost{font-family:var(--font-display);font-size:1.1rem;font-weight:600}.plan p{font-size:.86rem}.plan-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem}.mini{border-top:1px solid var(--hairline);padding-top:.45rem}.mini span{display:block;font-family:var(--font-mono);font-size:.61rem;text-transform:uppercase;color:var(--muted)}.mini strong{display:block;margin-top:.13rem;font-size:.76rem;color:var(--ink)}
+.score-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-top:1.1rem}.score-node{border:1px solid var(--hairline);border-radius:6px;padding:.72rem;background:var(--bg-card);min-height:124px}.score-node strong{display:block;font-family:var(--font-display);font-size:.84rem}.score-node p{font-size:.76rem;line-height:1.42;margin-top:.35rem}.score-node.hard{background:var(--red-soft)}.score-node.predict{background:var(--accent-soft)}.score-node.approve{background:var(--green-soft)}
+.system{margin-top:1.2rem;display:flex;flex-direction:column;gap:.6rem}.system img{display:block;width:100%;height:auto;border:1px solid var(--hairline);border-radius:6px;background:white}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}.metric{border:1px solid var(--hairline);border-radius:6px;padding:1rem;background:var(--bg-card)}.metric span{display:block;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.metric strong{display:block;margin-top:.25rem;font-family:var(--font-display);font-size:1.22rem}.metric small{display:block;margin-top:.25rem;color:var(--ink-soft);font-size:.78rem}
+ul.blt{list-style:none;margin:1.05rem 0 0;padding:0;display:flex;flex-direction:column;gap:.52rem}ul.blt li{font-size:.92rem;color:var(--ink-soft);padding-left:1rem;position:relative}ul.blt li:before{content:"—";position:absolute;left:0;color:var(--accent)}.footer{padding:2.5rem 0 3rem;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}.mobile-nav{display:none}
+@media(max-width:960px){:root{--rail-w:0px}.rail{display:none}main{margin-left:0}.mobile-nav{display:flex;position:sticky;top:0;z-index:30;background:rgba(247,247,244,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);padding:.7rem 1rem;align-items:center;justify-content:space-between}.mobile-nav strong,.mobile-nav a{font-family:var(--font-mono);font-size:.7rem}}
+@media(max-width:700px){.wrap{padding:0 1.25rem}.hero{padding-top:3.5rem}.exec-grid,.cards,.metric-grid,.score-flow,.plan-metrics{grid-template-columns:1fr}.footer{flex-direction:column}.plan-top{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Case study navigation">
+  <div class="rail-mark">DDI<span>DockAi Decision Intelligence</span></div>
+  <ul class="rail-list">
+    <li><a class="active" href="#overview"><span class="num">00</span>Overview</a></li>
+    <li><a href="#exec"><span class="num">01</span>Executive Brief</a></li>
+    <li><a href="#product"><span class="num">02</span>Product + Users</a></li>
+    <li><a href="#prototype"><span class="num">03</span>Prototype</a></li>
+    <li><a href="#decision"><span class="num">04</span>Decision Logic</a></li>
+    <li><a href="#commercial"><span class="num">05</span>Customer + Commercial</a></li>
+    <li><a href="#platform"><span class="num">06</span>Platform Strategy</a></li>
+    <li><a href="#positioning"><span class="num">07</span>Positioning</a></li>
+    <li><a href="#architecture"><span class="num">08</span>Architecture</a></li>
+    <li><a href="#pilot"><span class="num">09</span>Pilot + Ownership</a></li>
+  </ul>
+  <div class="rail-foot">Public-source product hypothesis.<br>Illustrative costs, times and scores.<a href="https://freightflowai.netlify.app/" target="_blank" rel="noreferrer">Open prototype ↗</a></div>
+</nav>
+<div class="mobile-nav"><strong>DDI · Case Study</strong><a href="https://freightflowai.netlify.app/" target="_blank" rel="noreferrer">Prototype ↗</a></div>
+<main><div class="wrap">
+<header id="overview" class="hero">
+  <p class="disclaimer">Private product artifact · Public-source hypothesis</p>
+  <h1>DockAi Decision Intelligence</h1>
+  <p class="sub">A product exploration of how live terminal signals can become explainable, economically informed, human-governed operating decisions.</p>
+  <div class="author-block"><span class="name">Abhijit Bharadwaj</span><span class="title">Product Management · Enterprise Workflows · Operations · Applied AI</span></div>
+  <div class="hero-actions"><span class="stamp"><span class="dot"></span>Interview concept · Final</span><a class="cta" href="https://freightflowai.netlify.app/" target="_blank" rel="noreferrer">Open live prototype ↗</a></div>
+</header>
+<section id="exec" class="section exec-brief">
+  <p class="eyebrow">01 / Executive Brief</p><h2 class="title">From terminal visibility to trusted decision execution.</h2>
+  <p class="exec-topline"><b>The opportunity is not another operations dashboard.</b> It is a decision layer that interprets live terminal conditions, evaluates feasible actions, quantifies the impact and stops for human approval before execution.</p>
+  <div class="exec-grid">
+    <article class="exec-card"><h3>Customer problem</h3><p>Terminal leaders continuously re-plan as arrivals, freight, labor, doors and cutoffs change.</p></article>
+    <article class="exec-card"><h3>Product response</h3><p>Generate feasible actions, predict consequences and recommend the best next move with rationale and alternatives.</p></article>
+    <article class="exec-card"><h3>Business value</h3><p>Move more freight through existing capacity while improving service and operating efficiency.</p></article>
+    <article class="exec-card"><h3>Trust model</h3><p>Explain the recommendation, show alternatives, capture overrides and require supervisor approval.</p></article>
+  </div>
+  <div class="cards">
+    <article class="card"><h3>Public information</h3><p>Optym product names, public customer relationships and DockAi’s stated direction.</p></article>
+    <article class="card accent"><h3>Product hypothesis</h3><p>A network-aware best-next-action and closed-loop decision layer.</p></article>
+    <article class="card orange"><h3>Illustrative assumptions</h3><p>Synthetic times, costs, scores, confidence and impacts used to demonstrate the workflow.</p></article>
+  </div>
+  <div class="callout"><strong>Core question:</strong> What is the best next action for this terminal — and what will it do to cost, service and capacity?</div>
+</section>
+<section id="product" class="section">
+  <p class="eyebrow">02 / Product + Users</p><h2 class="title">The terminal is where a network plan meets physical reality.</h2>
+  <p class="lede">Terminal teams make frequent, interdependent decisions using fast-changing and sometimes fragmented information. The product opportunity is to recommend an executable action — not simply display another risk indicator.</p>
+  <div class="cards">
+    <article class="card"><h3>Economic buyer</h3><p>COO / SVP Operations — operating ratio, capacity, service and standardization.</p></article>
+    <article class="card"><h3>Operational sponsor</h3><p>VP Terminal Operations — pilot selection, adoption and network scaling.</p></article>
+    <article class="card"><h3>Primary user</h3><p>Terminal Manager / Dock Supervisor — doors, freight sequence, labor and cutoffs.</p></article>
+  </div>
+  <div class="workflow">
+    <div class="workflow-step"><span class="time">01 · Sense</span><h3>Build the live terminal state</h3><p>Arrivals, shipments, doors, labor, capacity and outbound commitments.</p><span class="status">Operational evidence</span></div>
+    <div class="workflow-step"><span class="time">02 · Predict</span><h3>Estimate uncertain variables</h3><p>ETA, unload duration, congestion, departure risk and confidence.</p><span class="status">Predictive ML</span></div>
+    <div class="workflow-step"><span class="time">03 · Optimize</span><h3>Generate and rank feasible actions</h3><p>Door, unload sequence, direct cross-dock and temporary labor allocation.</p><span class="status">Operations research</span></div>
+    <div class="workflow-step"><span class="time">04 · Explain</span><h3>Show the trade-off</h3><p>Why this plan, expected impact, confidence, assumptions and alternatives.</p><span class="status">Decision intelligence</span></div>
+    <div class="workflow-step"><span class="time">05 · Execute + Learn</span><h3>Keep the supervisor in control</h3><p>Accept, modify or override; then record the action, reason and outcome.</p><span class="status">Human governed</span></div>
+  </div>
+</section>
+<section id="prototype" class="section">
+  <p class="eyebrow">03 / Working V4 Prototype</p><h2 class="title">Three plans, visible trade-offs and a profile-aware recommendation.</h2>
+  <p class="lede">Synthetic DFW scenario: inbound T482 reaches the terminal at 9:38 PM; outbound O771 to Atlanta departs at 10:15 PM with a 10:05 PM loading cutoff; Door 12 is available at 9:35 PM. The live interface presents a compact three-plan comparison first, with operational detail available on demand.</p>
+  <div class="plan-grid">
+    <article class="plan"><div class="plan-top"><div><h3>Plan A · Protect the Atlanta connection</h3><p>Door 12 · move two workers for 18 minutes · unload three Atlanta shipments first · direct cross-dock.</p></div><span class="cost">$170</span></div><div class="plan-metrics"><div class="mini"><span>Service</span><strong>3 protected</strong></div><div class="mini"><span>Dwell</span><strong>22 min avoided</strong></div><div class="mini"><span>Houston</span><strong>+11 min · no miss</strong></div></div></article>
+    <article class="plan"><div class="plan-top"><div><h3>Plan B · Preserve current labor</h3><p>Door 12 · no labor reassignment · unload two priority shipments first · recover one.</p></div><span class="cost">$909</span></div><div class="plan-metrics"><div class="mini"><span>Service</span><strong>2 protected · 1 at risk</strong></div><div class="mini"><span>Labor</span><strong>No reassignment</strong></div><div class="mini"><span>Houston</span><strong>No delay</strong></div></div></article>
+    <article class="plan"><div class="plan-top"><div><h3>Plan C · Preserve the original plan</h3><p>Door 17 · original labor and unload sequence · service-recovery handling.</p></div><span class="cost">$1,616</span></div><div class="plan-metrics"><div class="mini"><span>Service</span><strong>3 at risk</strong></div><div class="mini"><span>Cutoff</span><strong>Likely missed</strong></div><div class="mini"><span>Touches</span><strong>1 additional</strong></div></div></article>
+  </div>
+  <table class="data-table"><thead><tr><th>Operating profile</th><th>Top recommendation</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Service first</td><td><strong>Plan A</strong></td><td>Protects all three shipments and is also the lowest expected-cost plan.</td></tr>
+    <tr><td>Balanced cost and service</td><td><strong>Plan A remains</strong></td><td>A dominates on both service and expected cost; the UI explicitly explains why the answer did not change.</td></tr>
+    <tr><td>Labor stability first</td><td><strong>Plan B</strong></td><td>Avoids labor reassignment while still protecting two shipments.</td></tr>
+  </tbody></table>
+  <div class="callout green"><strong>Human control:</strong> select the recommendation or explicitly override it, prepare an editable execution draft, record supervisor approval at the execution stage and then stage the action. The audit log remains available without dominating the decision workflow.</div>
+</section>
+<section id="decision" class="section">
+  <p class="eyebrow">04 / Decision + Optimization Logic</p><h2 class="title">Feasibility first. Preference second. Explanation last.</h2>
+  <p class="lede">The system does not ask a language model to “choose.” It removes impossible or unsafe plans, predicts consequences, ranks feasible plans against an objective and then explains the result.</p>
+  <div class="score-flow">
+    <div class="score-node hard"><strong>1 · Hard constraints</strong><p>Safety, compatibility, availability, capacity, conflicts, precedence and cutoffs.</p></div>
+    <div class="score-node"><strong>2 · Feasible plans</strong><p>Generate candidate doors, sequences, cross-dock choices and labor moves.</p></div>
+    <div class="score-node predict"><strong>3 · Predict consequences</strong><p>ETA, duration, cutoff probability, dwell, wait, recovery and downstream effects.</p></div>
+    <div class="score-node"><strong>4 · Score + rank</strong><p>Service, expected cost, labor and operating-stability weights.</p></div>
+    <div class="score-node approve"><strong>5 · Explain + approve</strong><p>Recommendation, alternatives, assumptions, confidence and human control.</p></div>
+  </div>
+  <table class="data-table"><thead><tr><th>Element</th><th>DockAi example</th><th>Product implication</th></tr></thead><tbody>
+    <tr><td><strong>Decision variables</strong></td><td>Door, unload sequence, priority freight, cross-dock choice and temporary labor.</td><td>Represent controllable actions as structured plans — not free-form text.</td></tr>
+    <tr><td><strong>Hard constraints</strong></td><td>Safety, capacity, compatibility, resource conflicts and service guardrails.</td><td>Infeasible plans are removed; they do not merely receive a lower score.</td></tr>
+    <tr><td><strong>Objective terms</strong></td><td>Expected service-failure cost + dwell/wait + touches + labor disruption + downstream impact.</td><td>Weights are configurable; measured outcomes remain visible.</td></tr>
+    <tr><td><strong>Uncertainty</strong></td><td>ETA, unload time, congestion and cutoff probability.</td><td>Attach source, timestamp, confidence and sensitivity to critical assumptions.</td></tr>
+  </tbody></table>
+  <div class="callout"><strong>Why a recommendation may not change:</strong> moving from Service first to Balanced does not force a different answer. Plan A remains first because it is both the strongest service result and the lowest expected-cost option in this scenario.</div>
+  <div class="cards"><article class="card"><h3>Rules</h3><p>Safety, data validity and hard constraints.</p></article><article class="card accent"><h3>Predictive ML</h3><p>ETA, duration, congestion and cutoff risk.</p></article><article class="card green"><h3>Optimization</h3><p>Generate and rank the best feasible plans.</p></article><article class="card orange"><h3>GenAI</h3><p>Explain trade-offs; never optimize or bypass approval.</p></article></div>
+</section>
+<section id="commercial" class="section">
+  <p class="eyebrow">05 / Customer + Commercial Strategy</p><h2 class="title">Prove value with a design partner, then expand by terminal.</h2>
+  <div class="cards"><article class="card"><h3>1 · Estes</h3><p>First design partner: one hub, one regional and one end-of-line pattern.</p></article><article class="card"><h3>2 · Saia</h3><p>Transferability test: determine which constraints and workflows generalize.</p></article><article class="card"><h3>3 · SEFL / Roadrunner</h3><p>Broaden operating models, priorities and change-management conditions.</p></article></div>
+  <table class="data-table"><thead><tr><th>Stakeholder</th><th>Validates</th><th>Key question</th></tr></thead><tbody>
+    <tr><td>COO / VP Ops</td><td>Economic value</td><td>Is this material to operating ratio and capacity?</td></tr><tr><td>Terminal leaders</td><td>Workflow value</td><td>Which decisions are frequent, difficult and costly?</td></tr><tr><td>Frontline teams</td><td>Executability</td><td>Can the recommendation be acted on safely and quickly?</td></tr><tr><td>IT / Data</td><td>Feasibility</td><td>Are data, identifiers, latency and integrations sufficient?</td></tr><tr><td>Finance</td><td>Benefit proof</td><td>Are cost assumptions agreed and free of double counting?</td></tr>
+  </tbody></table>
+  <div class="exec-grid"><article class="exec-card"><h3>Recurring module</h3><p>Annual subscription by terminal scale, network size or shipment volume.</p></article><article class="exec-card"><h3>Implementation</h3><p>Services for TMS, yard, labor, telematics and data connections.</p></article><article class="exec-card"><h3>Land and expand</h3><p>Prove value at one terminal, then expand across the network.</p></article><article class="exec-card"><h3>Annual value</h3><p>Labor saved + rehandling and claims avoided + service failures avoided + capacity unlocked.</p></article></div>
+  <div class="callout orange"><strong>Pilot proof:</strong> 12–16 weeks, shadow mode before controlled live recommendations, and measurement of acceptance, overrides, observed outcomes and displaced network cost.</div>
+</section>
+<section id="platform" class="section">
+  <p class="eyebrow">06 / Design Partner to Platform</p><h2 class="title">Build deeply with carriers — scale as one product.</h2>
+  <p class="lede">Carrier variation should live in configuration, integrations and reusable extensions — not separate code branches.</p>
+  <div class="cards"><article class="card"><h3>Common customer job</h3><p>Sense risk, generate feasible plans, compare trade-offs, explain the choice and obtain approval.</p></article><article class="card accent"><h3>Reusable platform</h3><p>Shared state, constraint and optimization services, ranking API, explanation, approval, audit and learning.</p></article><article class="card orange"><h3>Customer configuration</h3><p>Layouts, mappings, priorities, costs, labor rules, weights, actions and thresholds.</p></article></div>
+  <table class="data-table"><thead><tr><th>Carrier signal</th><th>Reusable interpretation</th><th>Where it belongs</th></tr></thead><tbody>
+    <tr><td>“Protect Atlanta freight before 10:05 PM.”</td><td>Rank freight using commitment, risk and downstream impact.</td><td>Customer policy + live values</td></tr>
+    <tr><td>“Protect premium freight, but avoid moving labor unless necessary.”</td><td>Use the same feasible-plan engine with different service, cost, labor and stability weights.</td><td>Configurable objective weights</td></tr>
+    <tr><td>Different layouts, names and systems.</td><td>Normalize into a shared trailer, door, shipment, labor and cutoff state.</td><td>Adapters + mappings</td></tr>
+    <tr><td>New reusable operating restriction.</td><td>Represent it as a plug-in constraint with a stable interface.</td><td>Reusable extension</td></tr>
+  </tbody></table>
+  <div class="cards"><article class="card"><h3>Core</h3><p>Repeated job that strengthens the shared product.</p></article><article class="card accent"><h3>Configure</h3><p>Same capability; different rules, weights, thresholds or roles.</p></article><article class="card green"><h3>Extend</h3><p>Reusable connector, plug-in constraint or optional module.</p></article><article class="card orange"><h3>One-off</h3><p>Only for strategic learning with a productize, isolate or retire path.</p></article></div>
+  <div class="callout orange"><strong>Product rule:</strong> start narrow, design the seams early and generalize after observing repetition. No carrier-specific branches or hardcoded customer identity in the core product.</div>
+</section>
+<section id="positioning" class="section">
+  <p class="eyebrow">07 / Positioning</p><h2 class="title">Differentiate through LTL-native, network-aware decision execution.</h2>
+  <table class="data-table"><thead><tr><th>Alternative</th><th>Public strength</th><th>Extension hypothesis</th></tr></thead><tbody>
+    <tr><td>Carrier Logistics</td><td>Deep LTL operating suite</td><td>Lead with network-aware optimization and explainable next-best-action.</td></tr><tr><td>Manhattan Active Yard</td><td>Yard and transport alignment</td><td>Differentiate around LTL commitments and downstream effects.</td></tr><tr><td>Blue Yonder</td><td>Broad orchestration</td><td>Compete through specialization and closed-loop Optym context.</td></tr><tr><td>Status quo</td><td>Supervisor flexibility</td><td>Win on trust, executable recommendations, human override and visible ROI.</td></tr>
+  </tbody></table>
+  <div class="cards"><article class="card"><h3>LTL-native</h3><p>Commitments, cutoffs, handling, capacity and downstream impact.</p></article><article class="card"><h3>Network-aware</h3><p>Planning, linehaul, route, driver and document context.</p></article><article class="card"><h3>Best next action</h3><p>Executable move, expected impact and alternatives.</p></article><article class="card"><h3>Continuous reoptimization</h3><p>Recalculate when operating state changes.</p></article><article class="card"><h3>Human-centered trust</h3><p>Explain, confirm, override and learn.</p></article></div>
+  <div class="exec-grid"><article class="exec-card"><h3>This concept is</h3><p>A public-source hypothesis, a narrow decision workflow, a deterministic experience prototype and a pilot proposal.</p></article><article class="exec-card"><h3>This concept is not</h3><p>A claim that Optym lacks capabilities, a competing product, guaranteed savings or autonomous control.</p></article></div>
+</section>
+<section id="architecture" class="section">
+  <p class="eyebrow">08 / Technical Architecture</p><h2 class="title">Separate state, prediction, optimization, explanation and control.</h2>
+  <p class="lede">The prototype is deterministic. A production pilot should make each component independently testable, monitorable and replaceable.</p>
+  <div class="system"><img src="assets/dockai-architecture.png" alt="DockAi decision intelligence production architecture showing Optym and terminal inputs, state engine, predictive intelligence, constraint optimization, decision orchestrator, supervisor control, explanation API and audit feedback loop."></div>
+  <div class="cards"><article class="card"><h3>Data trust</h3><p>Source, timestamp and validation status on every critical field.</p></article><article class="card"><h3>Feasibility first</h3><p>Remove unsafe or impossible plans before ranking.</p></article><article class="card"><h3>Observability</h3><p>Freshness, reconciliation, prediction error, solve time and recommendation quality.</p></article><article class="card"><h3>Human control</h3><p>Accept, modify or override; record the action and outcome.</p></article></div>
+</section>
+<section id="pilot" class="section">
+  <p class="eyebrow">09 / Pilot + Ownership</p><h2 class="title">The smallest credible test of workflow value, feasibility, trust and economics.</h2>
+  <div class="metric-grid"><div class="metric"><span>Pilot footprint</span><strong>1 terminal</strong><small>Three decision workflows</small></div><div class="metric"><span>Technical team</span><strong>7–8 FTE</strong><small>Engineering, data, optimization and ML</small></div><div class="metric"><span>Full squad</span><strong>9–11 people</strong><small>Including product, design and solutions</small></div><div class="metric"><span>Elapsed time</span><strong>12–16 weeks</strong><small>Assuming reusable platform services</small></div></div>
+  <table class="data-table"><thead><tr><th>Phase</th><th>Focus</th></tr></thead><tbody><tr><td>Weeks 1–3</td><td>Workflow, data quality, objective function, hard constraints and API contracts.</td></tr><tr><td>Weeks 4–10</td><td>State engine, optimizer, prediction interfaces, supervisor UI and audit.</td></tr><tr><td>Weeks 11–14</td><td>Exceptions, security, observability, usability and shadow mode.</td></tr><tr><td>Weeks 15–16</td><td>Controlled live recommendations, ROI readout and scale decision.</td></tr></tbody></table>
+  <div class="exec-grid"><article class="exec-card"><h3>Deliver</h3><p>Door and sequence decisions, cutoff protection, explainable approval flow, shadow mode and measurable outcomes.</p></article><article class="exec-card"><h3>Defer</h3><p>Autonomous control, yard replacement, network-wide rollout and production ML breadth.</p></article></div>
+  <h2 class="title" style="font-size:1.25rem;margin-top:2rem">What I personally owned</h2>
+  <ul class="blt"><li>Problem selection, user roles, jobs-to-be-done and operating scenario.</li><li>Decision variables, constraints, objective terms, alternatives and human-control model.</li><li>Three-plan review, profile-aware ranking, explanation, draft, approval and audit flow.</li><li>Customer strategy, platform boundaries, revenue model, ROI, architecture and pilot scope.</li></ul>
+  <div class="callout"><strong>AI-use transparency:</strong> AI accelerated public-source synthesis, wording iterations and prototype implementation. I owned the assumptions, product judgment, trade-offs, scoring logic, architecture, risks and final decisions.</div>
+  <table class="data-table"><thead><tr><th>Dimension</th><th>Evidence to scale</th><th>Reason to stop or redesign</th></tr></thead><tbody><tr><td>Workflow</td><td>Supervisors act quickly; accepted plans improve outcomes.</td><td>Plans are infeasible or arrive too late.</td></tr><tr><td>Data + technology</td><td>Reliable state, solve time and calibrated predictions.</td><td>Critical data remains stale or too expensive to integrate.</td></tr><tr><td>Business</td><td>Positive network-level value after displaced and implementation cost.</td><td>Local gains are offset downstream or economics do not repeat.</td></tr><tr><td>Trust</td><td>Overrides are understood and adoption grows with outcomes.</td><td>Persuasive recommendations do not improve results.</td></tr></tbody></table>
+  <p class="pull" style="margin-top:1.5rem">The opportunity is not to add more alerts. It is to help an experienced operator make a better, faster and defensible decision.</p>
+  <div class="hero-actions"><a class="cta" href="https://freightflowai.netlify.app/" target="_blank" rel="noreferrer">Open live prototype ↗</a><span class="stamp"><span class="dot"></span>Built by Abhijit Bharadwaj</span></div>
+</section>
+<footer class="footer"><span>DOCKAI DECISION INTELLIGENCE · ABHIJIT BHARADWAJ</span><span>PUBLIC-SOURCE PRODUCT HYPOTHESIS</span></footer>
+</div></main>
+<script>
+const links=[...document.querySelectorAll('.rail-list a')];const sections=[...document.querySelectorAll('section.section'),document.querySelector('.hero')];
+const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')===`#${visible.target.id}`));},{rootMargin:'-18% 0px -68% 0px',threshold:[.02,.15,.4]});sections.forEach(section=>observer.observe(section));
+const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view')}),{threshold:.07});document.querySelectorAll('section.section').forEach(section=>reveal.observe(section));
+</script>
+</body></html>
